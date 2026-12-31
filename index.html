@@ -6,39 +6,130 @@
 <title>主体性觉醒测试｜SoulExplore 实验室</title>
 <style>
 :root{--paper:#f7f4ee;--white:#fffdf9;--ink:#342f2a;--muted:#81776c;--line:#ded6ca;--accent:#927b64;--accent2:#b9a48d;--pale:#eee7dc;--serif:"Songti SC","Noto Serif SC","STSong",serif}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font-family:"PingFang SC","Microsoft YaHei",sans-serif;line-height:1.75;font-size:14px}
-button,input,textarea{font:inherit}button{cursor:pointer}.shell{max-width:800px;margin:auto;padding:22px 22px 68px}
-.top{display:flex;justify-content:space-between;align-items:center;gap:12px;color:var(--muted);font-size:11px;letter-spacing:1.6px}.brand{font-family:Georgia,serif;font-size:12px;letter-spacing:2px}
-.history-btn{border:1px solid var(--line);background:transparent;color:var(--ink);padding:6px 12px;font-size:12px;letter-spacing:1px}.history-btn:hover{background:var(--pale)}
-.hero{padding:56px 0 32px;position:relative;overflow:hidden;text-align:center}.eyebrow,.kicker{font-size:10px;letter-spacing:2.6px;color:var(--accent)}h1{font:400 clamp(30px,6vw,44px)/1.28 var(--serif);letter-spacing:3px;margin:14px 0 10px;text-indent:3px}
-.subtitle{font:11px Georgia,serif;letter-spacing:2.4px;color:var(--accent)}.intro{max-width:520px;color:#71685f;font-size:13.5px;margin:20px auto 0}
-.lineart{position:absolute;right:8px;top:24px;width:150px;height:170px;opacity:.32;pointer-events:none}.lineart path{fill:none;stroke:#b5a28d;stroke-width:1;stroke-linecap:round}
-.meta{display:flex;gap:18px;flex-wrap:wrap;justify-content:center;color:var(--muted);font-size:12px;margin:10px 0 20px}.meta span:before{content:"—";color:var(--accent2);margin-right:6px}
-.rule{height:1px;background:var(--line);margin:22px 0}.section-title{font:400 20px var(--serif);margin:0 0 6px}.section-sub{font-size:12px;color:var(--muted);margin:0 0 18px}
-.intro-panel{padding:20px 22px;background:rgba(255,253,249,.65);border:1px solid var(--line);margin:18px 0 22px;text-align:center}.dimensions{display:grid;grid-template-columns:repeat(2,1fr);gap:4px 20px;margin-top:14px}.dim{padding:9px 0;border-bottom:1px solid #e8e1d7;text-align:center}.dim b{display:block;font:400 14.5px var(--serif)}.dim span{font-size:11.5px;color:var(--muted)}
-.field{display:flex;gap:8px;max-width:420px;margin:16px auto 8px}.field input{min-width:0;flex:1;padding:11px 13px;border:1px solid #d8cdbf;background:var(--white);outline:none;letter-spacing:1.6px;text-align:center;font-size:13.5px}.field input:focus{border-color:var(--accent)}
-.btn{border:1px solid var(--accent);background:var(--ink);color:#fff;padding:10px 22px;letter-spacing:1.6px;font-size:13px;transition:.2s}.btn:hover{background:#62564b}.btn.ghost{background:transparent;color:var(--ink)}.center{text-align:center}.notice{font-size:12px;color:var(--muted);min-height:20px}.hidden{display:none!important}
-.modal{position:fixed;inset:0;background:rgba(52,47,42,.42);display:grid;place-items:center;padding:20px;z-index:60;backdrop-filter:blur(2px)}
-.modal-box{background:var(--white);border:1px solid var(--line);padding:28px 24px 24px;max-width:410px;width:100%;text-align:center;box-shadow:0 22px 60px rgba(68,54,39,.22)}
-.modal-box .section-title{font-size:19px;margin:8px 0 5px}
-.modal-box .field{max-width:100%;margin:18px 0 6px}
-.modal-actions{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:12px}
-.progress-wrap{margin:22px 0 26px}.progress-label{display:flex;justify-content:space-between;font-size:12px;color:var(--muted);margin-bottom:8px}.progress{height:3px;background:#e4ddd2}.progress>i{display:block;height:3px;width:0;background:var(--accent);transition:width .25s}
-.question{background:var(--white);border:1px solid var(--line);padding:24px 22px;margin:16px 0;box-shadow:0 8px 30px rgba(68,54,39,.035)}.qnum{font:11px Georgia,serif;color:var(--accent);letter-spacing:1.8px}.qtext{font:400 18px/1.6 var(--serif);margin:11px 0 18px}.options{display:grid;gap:9px}.option{display:flex;align-items:flex-start;gap:11px;padding:11px 13px;border:1px solid #e5ded3;background:#fff;text-align:left;color:var(--ink);font-size:13.5px;line-height:1.6;transition:.15s}.option:hover{border-color:#ad9a85;transform:translateY(-1px)}.option.selected{border-color:var(--accent);background:#f1ece4}.letter{flex:0 0 22px;width:22px;height:22px;border:1px solid #cfc4b6;border-radius:50%;display:grid;place-items:center;font:11px Georgia,serif;color:var(--accent)}
-.nav{display:flex;justify-content:space-between;align-items:center;margin-top:20px}.reflection{padding:15px 0;border-bottom:1px solid var(--line)}.reflection label{display:block;font-size:13.5px;margin-bottom:8px}.reflection textarea{width:100%;min-height:74px;border:1px solid var(--line);background:var(--white);padding:10px;color:var(--ink);resize:vertical;font-size:13.5px}
-.result-hero{text-align:center;padding:36px 10px 30px;position:relative}.result-hero:after{content:"";display:block;width:66px;height:1px;background:var(--accent2);margin:22px auto 0}.result-hero .result-quote{font:15px var(--serif);color:#786d61;margin-top:7px}.ring{--score:0;width:148px;height:148px;border-radius:50%;margin:18px auto 12px;background:conic-gradient(var(--accent) calc(var(--score)*1%),#e8e0d5 0);display:grid;place-items:center;position:relative}.ring:before{content:"";position:absolute;inset:8px;border-radius:50%;background:var(--paper)}.ring-inner{position:relative;z-index:1;text-align:center}.ring-number{font:42px/1 Georgia,serif;color:var(--accent)}.ring-label{font-size:11px;color:var(--muted);letter-spacing:1px;margin-top:5px}
-.module{margin:32px 0 0}.module-head{display:flex;align-items:flex-end;gap:12px;margin-bottom:13px;border-bottom:1px solid var(--line);padding-bottom:10px}.module-no{font:11px Georgia,serif;color:var(--accent);letter-spacing:1.8px}.module-head h2{font:400 19px var(--serif);margin:0}.module-head p{margin:0 0 2px auto;color:var(--muted);font-size:11px}
-.panel{background:rgba(255,253,249,.76);border:1px solid var(--line);padding:20px 20px;margin:0 0 13px;box-shadow:0 8px 26px rgba(68,54,39,.025)}.panel p{font-size:13.5px;color:#625b53;margin:0}.panel p+p{margin-top:9px}.lead{font:15.5px/1.8 var(--serif)!important;color:#574c40!important}
-.demo-score{display:flex;align-items:baseline;gap:7px;margin:0 0 18px;padding-bottom:14px;border-bottom:1px solid #e8e1d7}.demo-score b{font:400 30px/1 Georgia,serif;color:var(--accent)}.demo-score em{font:12.5px Georgia,serif;color:var(--muted);font-style:normal}.demo-score span{font-size:11.5px;color:var(--muted);letter-spacing:1px;margin-left:auto}
-.bars{display:grid;grid-template-columns:1fr;gap:15px}.barrow{font-size:12px}.barhead{display:flex;justify-content:space-between;margin-bottom:5px}.barhead em{font:12px Georgia,serif;color:var(--accent);font-style:normal}.track{height:6px;background:#e9e2d8;border-radius:8px;overflow:hidden}.fill{height:6px;background:linear-gradient(90deg,#b9a48d,#8c755e);border-radius:8px}
-.taglist{display:flex;gap:7px;flex-wrap:wrap;margin-top:11px}.tag{font-size:11px;color:#766858;background:#eee8de;border-radius:30px;padding:3px 10px}
-.plan{display:grid;grid-template-columns:52px 1fr;gap:10px;padding:11px 0;border-bottom:1px solid #e8e1d7}.plan:last-child{border:0}.day{font:11.5px Georgia,serif;color:var(--accent);letter-spacing:1px}.plan b{font:400 14px var(--serif)}.plan p{font-size:12.5px;color:#71685f;margin:2px 0 0}
-.quote-panel{background:#eee8de;border:0;text-align:center;padding:24px 20px}.quote-panel p{font:16.5px/1.75 var(--serif);color:#665747}
-.history-list{display:grid;gap:9px;margin-top:13px}.history-item{display:flex;align-items:center;justify-content:space-between;gap:12px;text-align:left;padding:12px 14px;border:1px solid var(--line);background:var(--white);color:var(--ink)}.history-item small{display:block;color:var(--muted);font-size:11px}.history-item b{font:400 14.5px var(--serif)}.history-empty{color:var(--muted);font-size:13px;padding:18px;text-align:center;background:var(--white)}
-.foot{border-top:1px solid var(--line);padding-top:18px;margin-top:42px;color:var(--muted);font:10px Georgia,serif;letter-spacing:1.8px;display:flex;justify-content:space-between}
-.smallnote{font-size:11px;color:var(--muted);margin-top:20px}.actions{display:flex;gap:9px;justify-content:center;flex-wrap:wrap;margin:26px 0}
-@media(max-width:600px){.shell{padding:15px 15px 48px}.hero{padding:44px 0 24px}.lineart{width:105px;right:-13px;top:20px;opacity:.22}.intro{max-width:92%}.question{padding:19px 15px}.qtext{font-size:16.5px}.dimensions{grid-template-columns:1fr}.module-head h2{font-size:17.5px}.module-head p{display:none}.panel{padding:17px 15px}.ring{width:134px;height:134px}.scoreline .ring{width:96px;height:96px}.modal-box{padding:24px 18px 20px}}
-@media print{body{background:#fff}.shell{max-width:100%;padding:0}.top,.actions,.foot,.history-btn,.modal{display:none!important}.module,.panel,.result-hero{break-inside:avoid}.panel{box-shadow:none}}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:"PingFang SC","Microsoft YaHei",sans-serif;line-height:1.85;font-size:15.5px}
+button,input,textarea{font:inherit}button{cursor:pointer}
+.shell{max-width:860px;margin:auto;padding:30px 28px 80px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;color:var(--muted);font-size:12.5px;letter-spacing:1.8px}
+.brand{font-family:Georgia,serif;font-size:13.5px;letter-spacing:2.2px}
+.history-btn{border:1px solid var(--line);background:transparent;color:var(--ink);padding:8px 15px;font-size:12.5px;letter-spacing:1.2px;transition:.2s}
+.history-btn:hover{background:var(--pale)}
+.hero{padding:72px 0 44px;position:relative;overflow:hidden;text-align:center}
+.eyebrow,.kicker{font-size:11.5px;letter-spacing:3px;color:var(--accent)}
+h1{font:400 clamp(38px,7vw,54px)/1.3 var(--serif);letter-spacing:5px;margin:22px 0 14px;text-indent:5px}
+.subtitle{font:12.5px Georgia,serif;letter-spacing:3px;color:var(--accent)}
+.intro{max-width:580px;color:#71685f;font-size:15.5px;line-height:1.9;margin:28px auto 0}
+.lineart{position:absolute;right:8px;top:26px;width:170px;height:190px;opacity:.34;pointer-events:none}
+.lineart path{fill:none;stroke:#b5a28d;stroke-width:1;stroke-linecap:round}
+.meta{display:flex;gap:28px;flex-wrap:wrap;justify-content:center;color:var(--muted);font-size:13px;margin:18px 0 28px}
+.meta span:before{content:"—";color:var(--accent2);margin-right:7px}
+.rule{height:1px;background:var(--line);margin:26px 0}
+.section-title{font:400 23px var(--serif);margin:0 0 8px}
+.section-sub{font-size:13.5px;color:var(--muted);line-height:1.8;margin:0 0 22px}
+.intro-panel{padding:28px 30px;background:rgba(255,253,249,.68);border:1px solid var(--line);margin:26px 0 30px;text-align:center}
+.dimensions{display:grid;grid-template-columns:repeat(2,1fr);gap:8px 28px;margin-top:20px}
+.dim{padding:12px 0;border-bottom:1px solid #e8e1d7;text-align:center}
+.dim b{display:block;font:400 16px var(--serif);margin-bottom:2px}
+.dim span{font-size:13px;color:var(--muted)}
+.field{display:flex;gap:10px;max-width:450px;margin:20px auto 10px}
+.field input{min-width:0;flex:1;padding:13px 16px;border:1px solid #d8cdbf;background:var(--white);outline:none;letter-spacing:1.8px;text-align:center;font-size:15px}
+.field input:focus{border-color:var(--accent)}
+.btn{border:1px solid var(--accent);background:var(--ink);color:#fff;padding:12px 28px;letter-spacing:1.8px;font-size:14.5px;transition:.2s}
+.btn:hover{background:#62564b}
+.btn.ghost{background:transparent;color:var(--ink)}
+.btn.ghost:hover{background:var(--pale)}
+.center{text-align:center}
+.notice{font-size:13px;color:var(--muted);min-height:22px}
+.hidden{display:none!important}
+.modal{position:fixed;inset:0;background:rgba(52,47,42,.42);display:grid;place-items:center;padding:22px;z-index:60;backdrop-filter:blur(2px)}
+.modal-box{background:var(--white);border:1px solid var(--line);padding:34px 30px 30px;max-width:440px;width:100%;text-align:center;box-shadow:0 22px 60px rgba(68,54,39,.22)}
+.modal-box .section-title{font-size:22px;margin:10px 0 8px}
+.modal-box .field{max-width:100%;margin:22px 0 8px}
+.modal-actions{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:16px}
+.progress-wrap{margin:30px 0 32px}
+.progress-label{display:flex;justify-content:space-between;font-size:13.5px;color:var(--muted);margin-bottom:10px}
+.progress{height:4px;background:#e4ddd2}
+.progress>i{display:block;height:4px;width:0;background:var(--accent);transition:width .25s}
+.question{background:var(--white);border:1px solid var(--line);padding:36px 34px;margin:24px 0;box-shadow:0 10px 34px rgba(68,54,39,.04)}
+.qnum{font:12.5px Georgia,serif;color:var(--accent);letter-spacing:2px}
+.qtext{font:400 21px/1.7 var(--serif);margin:16px 0 26px}
+.options{display:grid;gap:13px}
+.option{display:flex;align-items:flex-start;gap:14px;padding:15px 18px;border:1px solid #e5ded3;background:#fff;text-align:left;color:var(--ink);font-size:15.5px;line-height:1.7;transition:.15s}
+.option:hover{border-color:#ad9a85;transform:translateY(-1px)}
+.option.selected{border-color:var(--accent);background:#f1ece4}
+.letter{flex:0 0 26px;width:26px;height:26px;border:1px solid #cfc4b6;border-radius:50%;display:grid;place-items:center;font:12.5px Georgia,serif;color:var(--accent);margin-top:2px}
+.nav{display:flex;justify-content:space-between;align-items:center;margin-top:30px}
+.reflection{padding:20px 0;border-bottom:1px solid var(--line)}
+.reflection label{display:block;font-size:15px;margin-bottom:10px}
+.reflection textarea{width:100%;min-height:84px;border:1px solid var(--line);background:var(--white);padding:13px;color:var(--ink);resize:vertical;font-size:15px;line-height:1.7}
+.result-hero{text-align:center;padding:46px 10px 38px;position:relative}
+.result-hero:after{content:"";display:block;width:76px;height:1px;background:var(--accent2);margin:26px auto 0}
+.result-hero .result-quote{font:17px/1.8 var(--serif);color:#786d61;margin-top:10px}
+.ring{--score:0;width:168px;height:168px;border-radius:50%;margin:22px auto 14px;background:conic-gradient(var(--accent) calc(var(--score)*1%),#e8e0d5 0);display:grid;place-items:center;position:relative}
+.ring:before{content:"";position:absolute;inset:9px;border-radius:50%;background:var(--paper)}
+.ring-inner{position:relative;z-index:1;text-align:center}
+.ring-number{font:46px/1 Georgia,serif;color:var(--accent)}
+.ring-label{font-size:12px;color:var(--muted);letter-spacing:1px;margin-top:6px}
+.module{margin:44px 0 0}
+.module-head{display:flex;align-items:flex-end;gap:14px;margin-bottom:18px;border-bottom:1px solid var(--line);padding-bottom:14px}
+.module-no{font:13px Georgia,serif;color:var(--accent);letter-spacing:2px}
+.module-head h2{font:400 22px var(--serif);margin:0}
+.module-head p{margin:0 0 2px auto;color:var(--muted);font-size:12.5px}
+.panel{background:rgba(255,253,249,.78);border:1px solid var(--line);padding:28px 30px;margin:0 0 18px;box-shadow:0 10px 30px rgba(68,54,39,.03)}
+.panel p{font-size:15px;line-height:1.85;color:#625b53;margin:0}
+.panel p+p{margin-top:12px}
+.lead{font:17.5px/1.85 var(--serif)!important;color:#574c40!important}
+.demo-score{display:flex;align-items:baseline;gap:8px;margin:0 0 22px;padding-bottom:16px;border-bottom:1px solid #e8e1d7}
+.demo-score b{font:400 36px/1 Georgia,serif;color:var(--accent)}
+.demo-score em{font:15px Georgia,serif;color:var(--muted);font-style:normal}
+.demo-score span{font-size:13px;color:var(--muted);letter-spacing:1px;margin-left:auto}
+.bars{display:grid;grid-template-columns:1fr;gap:20px}
+.barrow{font-size:13.5px}
+.barhead{display:flex;justify-content:space-between;margin-bottom:7px}
+.barhead em{font:13.5px Georgia,serif;color:var(--accent);font-style:normal}
+.track{height:7px;background:#e9e2d8;border-radius:8px;overflow:hidden}
+.fill{height:7px;background:linear-gradient(90deg,#b9a48d,#8c755e);border-radius:8px}
+.taglist{display:flex;gap:9px;flex-wrap:wrap;margin-top:15px}
+.tag{font-size:12.5px;color:#766858;background:#eee8de;border-radius:30px;padding:5px 13px}
+.plan{display:grid;grid-template-columns:60px 1fr;gap:14px;padding:15px 0;border-bottom:1px solid #e8e1d7}
+.plan:last-child{border:0}
+.day{font:13px Georgia,serif;color:var(--accent);letter-spacing:1px;padding-top:2px}
+.plan b{font:400 16px var(--serif)}
+.plan p{font-size:14px;color:#71685f;margin:4px 0 0;line-height:1.75}
+.quote-panel{background:#eee8de;border:0;text-align:center;padding:32px 26px}
+.quote-panel p{font:19px/1.85 var(--serif);color:#665747}
+.history-list{display:grid;gap:12px;margin-top:18px}
+.history-item{display:flex;align-items:center;justify-content:space-between;gap:16px;text-align:left;padding:18px 20px;border:1px solid var(--line);background:var(--white);color:var(--ink);transition:.15s}
+.history-item:hover{border-color:var(--accent);background:#faf7f2}
+.history-main{display:flex;flex-direction:column;gap:4px}
+.history-score{font:400 20px var(--serif);color:var(--ink);display:flex;align-items:baseline;gap:6px}
+.history-score strong{font:400 26px Georgia,serif;color:var(--accent);line-height:1}
+.history-sub{font-size:13px;color:var(--muted)}
+.history-arrow{font-size:13.5px;color:var(--muted);white-space:nowrap}
+.history-empty{color:var(--muted);font-size:14px;padding:26px;text-align:center;background:var(--white);border:1px solid var(--line)}
+.foot{border-top:1px solid var(--line);padding-top:22px;margin-top:52px;color:var(--muted);font:11px Georgia,serif;letter-spacing:2px;display:flex;justify-content:space-between}
+.smallnote{font-size:12.5px;color:var(--muted);margin-top:24px;line-height:1.8}
+.actions{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin:34px 0}
+@media(max-width:640px){
+ .shell{padding:20px 18px 56px}
+ .hero{padding:52px 0 30px}
+ .lineart{width:115px;right:-14px;top:22px;opacity:.22}
+ .intro{max-width:94%;font-size:15px}
+ .question{padding:26px 20px}
+ .qtext{font-size:19px}
+ .option{font-size:15px;padding:13px 14px}
+ .dimensions{grid-template-columns:1fr}
+ .module-head h2{font-size:20px}
+ .module-head p{display:none}
+ .panel{padding:22px 20px}
+ .ring{width:148px;height:148px}
+ .modal-box{padding:28px 22px 24px}
+}
+@media print{
+ body{background:#fff}.shell{max-width:100%;padding:0}
+ .top,.actions,.foot,.history-btn,.modal{display:none!important}
+ .module,.panel,.result-hero{break-inside:avoid}.panel{box-shadow:none}
+}
 </style>
 </head>
 <body><div class="shell">
@@ -53,26 +144,45 @@ button,input,textarea{font:inherit}button{cursor:pointer}.shell{max-width:800px;
   <svg class="lineart" viewBox="0 0 160 180" aria-hidden="true"><path d="M83 164C42 140 32 104 55 77c15-18 43-18 53-1 9 16-1 34-17 34-13 0-19-13-12-22"/><path d="M78 160c-3-33 8-55 31-72 13-10 27-9 36-1"/><path d="M76 128c-22-8-37-24-38-43-1-16 8-27 20-29 13-2 22 9 18 20"/><path d="M88 92c-1-25 8-44 27-58 10-8 22-9 31-4"/><path d="M54 77c-12-4-21-14-22-26"/><path d="M109 88c12 3 23 0 31-9"/></svg>
  </div>
  <div class="meta"><span>约 5–7 分钟</span><span>30 道情境题</span><span>6 个观察维度</span><span>3 道自我反思</span></div>
- <div class="intro-panel"><h2 class="section-title">开始之前</h2><p class="section-sub">请根据你大多数时候真实的反应作答，而不是选择“理想中的自己”。没有标准答案，也不需要刻意表现得独立或强大。</p>
- <div class="dimensions">
- <div class="dim"><b>自我觉察</b><span>辨认自己的感受与需要</span></div><div class="dim"><b>独立判断</b><span>形成自己的判断与立场</span></div><div class="dim"><b>自主行动</b><span>把想法转化为选择和行动</span></div><div class="dim"><b>关系边界</b><span>在关系中表达与守住边界</span></div><div class="dim"><b>内在稳定</b><span>在评价与不确定中保持自我感</span></div><div class="dim"><b>自我负责</b><span>为选择负责，也允许自己调整</span></div></div></div>
+ <div class="intro-panel">
+  <h2 class="section-title">开始之前</h2>
+  <p class="section-sub">请根据你大多数时候真实的反应作答，而不是选择“理想中的自己”。没有标准答案，也不需要刻意表现得独立或强大。</p>
+  <div class="dimensions">
+   <div class="dim"><b>自我觉察</b><span>辨认自己的感受与需要</span></div>
+   <div class="dim"><b>独立判断</b><span>形成自己的判断与立场</span></div>
+   <div class="dim"><b>自主行动</b><span>把想法转化为选择和行动</span></div>
+   <div class="dim"><b>关系边界</b><span>在关系中表达与守住边界</span></div>
+   <div class="dim"><b>内在稳定</b><span>在评价与不确定中保持自我感</span></div>
+   <div class="dim"><b>自我负责</b><span>为选择负责，也允许自己调整</span></div>
+  </div>
+ </div>
  <div class="center"><button class="btn" onclick="openRedeem()">开始测试</button><div class="notice" id="startNotice"></div></div>
 </section>
 
-<section id="quiz" class="hidden"><div class="progress-wrap"><div class="progress-label"><span id="progressText">第 1 / 30 题</span><span id="progressPct">3%</span></div><div class="progress"><i id="progressBar"></i></div></div><div id="questionArea"></div><div class="nav"><button class="btn ghost" onclick="prevQ()" id="prevBtn">上一题</button><button class="btn" onclick="nextQ()" id="nextBtn">下一题</button></div></section>
+<section id="quiz" class="hidden">
+ <div class="progress-wrap">
+  <div class="progress-label"><span id="progressText">第 1 / 30 题</span><span id="progressPct">3%</span></div>
+  <div class="progress"><i id="progressBar"></i></div>
+ </div>
+ <div id="questionArea"></div>
+ <div class="nav"><button class="btn ghost" onclick="prevQ()" id="prevBtn">上一题</button><button class="btn" onclick="nextQ()" id="nextBtn">下一题</button></div>
+</section>
 
 <section id="reflectionPage" class="hidden">
  <div class="result-hero"><div class="kicker">A MOMENT WITH YOURSELF</div><h2 class="section-title">留给自己的三个问题</h2><p class="section-sub">这部分不计入分数，只属于你自己。</p></div>
  <div class="reflection"><label>01 / 最近一次，你明明不愿意，却还是答应了别人什么？</label><textarea id="refl1" placeholder="写下当时的情境，也可以留白。"></textarea></div>
  <div class="reflection"><label>02 / 如果暂时不考虑别人的期待，你最想为自己做出的一个改变是什么？</label><textarea id="refl2" placeholder="写下你真正想要的。"></textarea></div>
  <div class="reflection"><label>03 / 你希望未来的自己，在哪件事上更坚定一点？</label><textarea id="refl3" placeholder="不需要宏大，从一件小事开始。"></textarea></div>
- <div class="center" style="margin-top:24px"><button class="btn" onclick="showResult()">生成我的测试报告</button></div>
+ <div class="center" style="margin-top:32px"><button class="btn" onclick="showResult()">生成我的测试报告</button></div>
 </section>
 
 <section id="result" class="hidden">
- <div class="result-hero"><div class="kicker">YOUR SELFHOOD PROFILE</div><h2 class="section-title" style="margin-top:8px">你的主体性画像</h2>
+ <div class="result-hero">
+  <div class="kicker">YOUR SELFHOOD PROFILE</div>
+  <h2 class="section-title" style="margin-top:10px">你的主体性画像</h2>
   <div class="ring" id="mainRing"><div class="ring-inner"><div class="ring-number" id="totalScore">—</div><div class="ring-label">主体性指数</div></div></div>
-  <div class="result-name" id="resultName" style="font:400 24px var(--serif);margin:10px 0"></div><div class="result-quote" id="resultQuote"></div>
+  <div class="result-name" id="resultName" style="font:400 28px var(--serif);margin:14px 0"></div>
+  <div class="result-quote" id="resultQuote"></div>
  </div>
  <section class="module"><div class="module-head"><span class="module-no">01</span><h2>认识此刻的自己</h2><p>此刻的你是什么样子</p></div>
   <div class="panel"><p class="lead" id="profileText"></p><p id="profileText2"></p><div class="taglist" id="profileTags"></div></div>
@@ -81,7 +191,7 @@ button,input,textarea{font:inherit}button{cursor:pointer}.shell{max-width:800px;
   <div class="panel">
    <div class="demo-score"><b id="demoTotal">—</b><em>/ 100</em><span>主体性表现指数</span></div>
    <div class="bars" id="bars"></div>
-   <p style="margin-top:16px;font-size:11.5px;color:var(--muted)">指数用于呈现本次作答中各维度的相对表现，不代表能力高低或固定人格。</p>
+   <p style="margin-top:20px;font-size:13px;color:var(--muted)">指数用于呈现本次作答中各维度的相对表现，不代表能力高低或固定人格。</p>
   </div>
  </section>
  <section class="module"><div class="module-head"><span class="module-no">03</span><h2>你的隐性行为模式</h2><p>那些自动发生的反应</p></div><div class="panel"><p id="patternText"></p></div></section>
@@ -90,14 +200,14 @@ button,input,textarea{font:inherit}button{cursor:pointer}.shell{max-width:800px;
  <section class="module"><div class="module-head"><span class="module-no">06</span><h2>主体性成长计划</h2><p>从理解走向行动</p></div><div class="panel" id="growthPlan"></div></section>
  <section class="module"><div class="module-head"><span class="module-no">07</span><h2>理想中的自己</h2><p>不是成为别人，而是更靠近自己</p></div><div class="panel"><p class="lead" id="idealText"></p></div></section>
  <section class="module"><div class="module-head"><span class="module-no">08</span><h2>写给自己的话</h2><p>A NOTE TO YOURSELF</p></div><div class="panel quote-panel"><p id="closingText"></p></div></section>
- <div class="actions"><button class="btn" onclick="openHistory()">查看历史记录</button><button class="btn ghost" onclick="window.print()">保存 / 打印报告</button><button class="btn ghost" onclick="restartTest()">重新测试</button></div>
+ <div class="actions"><button class="btn" onclick="openHistory()">查看历史记录</button><button class="btn ghost" onclick="restartTest()">重新测试</button></div>
  <p class="smallnote">本测试用于自我观察与个人成长，不属于临床心理诊断或经过标准化验证的心理测验。结果反映你本次作答呈现的倾向，不定义你是谁。</p>
 </section>
 
 <section id="history" class="hidden">
  <div class="result-hero"><div class="kicker">YOUR JOURNEY</div><h2 class="section-title">测试历史记录</h2><p class="section-sub">在这里重新打开你保存过的测试报告。</p></div>
  <div class="history-list" id="historyList"></div>
- <div class="center" style="margin-top:22px"><button class="btn ghost" onclick="closeHistory()">返回</button></div>
+ <div class="center" style="margin-top:28px"><button class="btn ghost" onclick="closeHistory()">返回</button></div>
 </section>
 <footer class="foot"><span>SOUL EXPLORE LAB</span><span>KNOW YOURSELF, GENTLY.</span></footer>
 </div>
@@ -122,7 +232,7 @@ const REDEEM_CODE='ST6767';
 const STORAGE_KEY='soul_subjectivity_history_v2';
 const dims=['自我觉察','独立判断','自主行动','关系边界','内在稳定','自我负责'];
 
-// 原始题目：选项顺序按主体性由高到低排列（3,2,1,0分），测试时会随机打乱显示顺序
+// 原始题目：选项按主体性由高到低（3,2,1,0分），展示时会随机打乱
 const rawQuestions=[
 ['当别人问起你最近过得怎么样时，你通常会：',['先感受一下自己真实的状态，再决定怎么回答','大致知道好或不好，但不太容易说清原因','先看对方的语气和反应，再组织答案','习惯说“还不错”，不太会细想自己的感受'],0],
 ['做一个重要决定前，你最常做的是：',['先梳理自己的需求，再收集必要信息','听取不同意见，最后自己权衡','反复询问身边人的看法，希望有人帮我确定','容易被更坚定或更有经验的人带着走'],1],
@@ -162,13 +272,15 @@ const profiles=[
  quote:'你不需要时时证明自己，只需要持续听见自己。',
  target:[88,82,82,76,78,82],
  intro:'你通常能够辨认自己的需求，也愿意根据自己的判断采取行动。外界意见可以成为参考，但较少直接替你做决定。你重视选择权，也愿意为选择承担后果。',
- detail:'在本次作答中，你在多数情境下都倾向于先确认自己的真实感受与判断，再决定如何回应外界。无论是日常选择、面对质疑，还是处理关系中的不同意见，你较少被他人的态度直接带走，更习惯为自己的决定保留主导权。',
+ detail:'从这次作答来看，你在多数情境中都会先回到自己的感受和判断，再处理外界的声音。面对质疑、关系分歧或不确定选择时，你更倾向于保留自己的主见，而不是为了省事或讨好而交出决定权。',
  pattern:'你习惯先确认自己怎么看，再决定如何回应环境。遇到分歧时，你较能保留立场，同时容纳不同意见；做决定时更看重内在标准，而不是即时迎合。',
  blind:'有时可能过于依赖自己的判断，低估了求助、协作或暂时停下来的价值。独立不等于所有事情都必须自己完成。',
  relation:'你倾向于在亲密关系中保留个人空间，也希望双方都能表达真实需求。关系对你重要，但不必以牺牲自我为代价；你更欣赏彼此独立又相互支持的相处方式。',
  strength:'自我觉察、主动选择，以及在变化中调整方向的能力。你能够较早识别自己的需要，并把想法转化为具体行动。',
  ideal:'你理想中的自己，是既能坚定听见内心、为自己做主，也能在需要时柔软地打开自己、接受协作与帮助的人。真正的强大不是独自承担一切，而是清楚何时坚持、何时依靠。',
  closing:'真正的自主，不是永远不受影响，而是知道自己为何选择。',
+ baseTags:['独立权衡','边界清晰','主动负责','自我主导'],
+ strengthTags:['清晰觉察','果断行动','情绪稳定','敢于调整'],
  plan:[
   ['DAY 01','主动求助','选一件平时会独自硬扛的小事，向可信任的人开口请求一次具体帮助。'],
   ['DAY 02','听见异见','在讨论中先不急着反驳，完整听完一个与你不同的观点，再表达你的判断。'],
@@ -189,6 +301,8 @@ const profiles=[
  strength:'倾听、协调、理解复杂处境，以及在关系中寻找平衡的能力。你能让不同立场的人感到被理解。',
  ideal:'你理想中的自己，是温柔而有边界、愿意协商但不轻易丢掉底线的人。你不需要通过尖锐来证明独立，只需要在每一次协调里，把自己的真实意愿也放进选项。',
  closing:'温柔可以留给别人，也应该留一份给自己。',
+ baseTags:['温和表达','善于协调','兼顾关系','边界练习中'],
+ strengthTags:['共情细腻','沟通弹性','理解复杂','温和坚定'],
  plan:[
   ['DAY 01','先说我想要','在商量吃什么或做什么时，先说出自己的偏好，再听对方的想法。'],
   ['DAY 02','拒绝不解释','对一件不想做的小事直接说“这次不参加了”，练习不附加长篇理由。'],
@@ -209,6 +323,8 @@ const profiles=[
  strength:'愿意学习、开放接收反馈，也能发现自己尚未掌握的信息。你的谨慎能帮助你避开盲目冲动。',
  ideal:'你理想中的自己，是能开放听意见，但最后由自己拍板的人。别人的经验可以成为参考，而不必成为标准答案；你可以在不完美的信息里，依然相信自己的权衡能力。',
  closing:'别人的建议可以照亮路面，但方向盘仍然在你手里。',
+ baseTags:['开放纳谏','谨慎权衡','容易受评价影响','需要独立拍板'],
+ strengthTags:['信息整合','愿意学习','敏锐观察','反思意识'],
  plan:[
   ['DAY 01','先写初判','遇到需要决定的事，先独立写下自己的第一判断，再去问别人。'],
   ['DAY 02','延迟征询','把“马上问人”延后两小时，先收集事实和自己的感受再讨论。'],
@@ -229,6 +345,8 @@ const profiles=[
  strength:'共情、责任感、敏锐察觉他人情绪，以及维系关系的意愿。你常常是关系里让人安心的存在。',
  ideal:'你理想中的自己，是在乎关系但不委屈自己的人。你可以继续温柔体贴，同时让亲近的人知道：你的感受、底线和意愿同样值得被认真对待。',
  closing:'你不必先满足所有人，才有资格照顾自己。',
+ baseTags:['共情体贴','照顾他人','边界易退让','害怕让人失望'],
+ strengthTags:['细腻共情','关系责任感','敏锐感知','愿意付出'],
  plan:[
   ['DAY 01','答应前停顿','别人提出请求时，先说“我想一下再回复你”，给自己留出判断空间。'],
   ['DAY 02','表达一个小不同','在一件低风险小事上说出“我更喜欢另一个选择”，观察关系反应。'],
@@ -242,13 +360,15 @@ const profiles=[
  quote:'你也可以成为自己生活里重要的那个人。',
  target:[38,40,38,35,40,42],
  intro:'在很多情境中，你可能习惯把自己的感受、偏好和需求放在次要位置。久而久之，你也许不太确定自己真正想要什么。',
- detail:'在本次作答中，你的个人偏好与需要经常退居幕后。你可能习惯先适应环境、回应期待，再处理自己的感受，久而久之，连自己也会觉得“怎样都可以”，但内心未必真的没有想法。',
+ detail:'在本次作答中，你的个人偏好与需要经常退居幕后。你可能习惯先适应环境、回应期待，再处理自己的感受；面对选择时容易觉得“怎样都可以”，但内心未必真的没有偏好，只是还不太习惯把它说出来。',
  pattern:'你容易先适应环境、回应期待，再处理自己的感受。面对选择时，可能会觉得“怎样都可以”，但内心未必真的没有偏好；你常常把自己的需要放在最后才考虑。',
  blind:'把自己放在最后不一定能换来理解，也可能让疲惫和不满逐渐累积。你的需要不必等到足够严重才值得被看见。',
  relation:'你可能习惯做那个好说话、好配合的人。试着让亲近的人知道你的真实想法，而不是只展示容易相处的一面；关系里也需要有你的轮廓。',
  strength:'适应力、体察他人，以及愿意维持和谐的善意。你能敏锐感知环境需要，并让周围的人感到舒服。',
  ideal:'你理想中的自己，是能够自然说出“我想要”“我不喜欢”“我不想”的人。你不必突然变得强势，只需要一点点把自己的位置放回生活中央。',
  closing:'你不是生活的旁观者，你也有权参与自己的选择。',
+ baseTags:['习惯配合','感受待辨认','不易拒绝','需要练习表达'],
+ strengthTags:['环境适应','细腻体察','温和善意','安静观察'],
  plan:[
   ['DAY 01','记录偏好','今天记录三件小事：喜欢的颜色/食物/节奏，重新练习辨认自己的偏好。'],
   ['DAY 02','说出不喜欢','在一件小事上明确表达“我不太喜欢这个安排”，不需要解释太多。'],
@@ -269,6 +389,8 @@ const profiles=[
  strength:'反思能力、审慎判断、发现问题和规划路径的能力。你能看到别人容易忽略的风险与细节。',
  ideal:'你理想中的自己，是既能深思熟虑，也能果断迈出第一步的人。你不必等到万事俱备才开始，很多答案会在行动中逐渐清晰。',
  closing:'不必等到万事俱备，迈出的一小步也会带来答案。',
+ baseTags:['审慎规划','深度反思','行动偏慢','想清楚再动'],
+ strengthTags:['分析敏锐','风险意识','规划能力','自省深度'],
  plan:[
   ['DAY 01','设思考截止点','给一个纠结中的小决定设定 15 分钟思考上限，到点就做一个可行选择。'],
   ['DAY 02','十分钟起步','把一件拖延的事拆出 10 分钟内能完成的第一步，并立刻去做。'],
@@ -289,6 +411,8 @@ const profiles=[
  strength:'觉察变化、愿意重新审视旧选择，以及寻找更适合自己的生活方式。你对自我状态的松动有较高的敏感度。',
  ideal:'你理想中的自己，不是立刻找到终身答案，而是敢于在不确定中做小步尝试的人。方向不是突然出现的，它会在一次次真实选择里慢慢清晰。',
  closing:'方向不是突然出现的，它会在一次次真实选择里慢慢清晰。',
+ baseTags:['自我觉察','重新评估','方向探索','渐进改变'],
+ strengthTags:['觉察变化','敢于重审','开放探索','耐心调整'],
  plan:[
   ['DAY 01','放下旧标准','写下一条你已经不再认同的“应该”，允许自己暂时不按它生活。'],
   ['DAY 02','找出当下重心','列出目前最消耗你的三件事，圈出一件最想调整的。'],
@@ -407,68 +531,21 @@ function getChosenScore(qIndex){
 }
 
 function buildDynamicTags(data){
- const vals=data.vals;
- const tags=[];
- // 1. 基于最高维度
- const sorted=vals.map((v,i)=>({v,i})).sort((a,b)=>b.v-a.v);
- const top=sorted[0], second=sorted[1], low=sorted[5];
-
- const dimHighMap={
-  0:'感受敏锐',1:'独立权衡',2:'行动果决',3:'边界清晰',4:'内核稳定',5:'主动担责'
- };
- const dimMidLowMap={
-  0:'待辨认感受',1:'容易受外界影响',2:'行动偏谨慎',3:'关系里易退让',4:'在意他人评价',5:'复盘待加强'
- };
- if(top.v>=70) tags.push(dimHighMap[top.i]);
- else if(top.v>=55) tags.push(dims[top.i]+'意识');
- else tags.push('自我探索中');
-
- if(second.v>=65 && second.i!==top.i) tags.push(dimHighMap[second.i]);
- else if(low.v<=45) tags.push(dimMidLowMap[low.i]);
-
- // 2. 基于关键答题选择
- const refusal=getChosenScore(3); // 不想参加邀约
- if(refusal===3) tags.push('敢于拒绝');
- else if(refusal===2) tags.push('协商表达');
- else if(refusal<=1) tags.push('不易拒绝');
-
+ const p=profiles[data.profileIndex];
+ // 以画像类型主标签为基础，再用关键行为做一致补充
+ const tags=[...p.baseTags];
+ const refusal=getChosenScore(3); // 不想参加的邀约
  const critique=getChosenScore(9); // 收到批评
- if(critique>=2) tags.push('评价脱钩');
- else tags.push('易受批评牵动');
-
  const goal=getChosenScore(18); // 畏难目标
- if(goal>=2) tags.push('拆解行动');
- else tags.push('畏难迟疑');
 
- const adjust=getChosenScore(23); // 长期目标不再适合
- if(adjust>=2) tags.push('敢于调整');
- else tags.push('易困于沉没成本');
+ if(data.vals[3]>=65 && refusal>=2 && !tags.includes('敢于拒绝')) tags.push('敢于拒绝');
+ if(data.vals[3]<=50 && refusal<=1 && !tags.includes('不易拒绝')) tags.push('不易拒绝');
+ if(data.vals[2]>=65 && goal>=2 && !tags.includes('拆解行动')) tags.push('拆解行动');
+ if(data.vals[4]<=50 && critique<=1 && !tags.includes('易受批评牵动')) tags.push('易受批评牵动');
 
- const responsibility=getChosenScore(28); // 不理想结果归因
- if(responsibility>=2) tags.push('主动负责');
- else tags.push('易自责/外归因');
-
- // 去重并取4个
  const uniq=[];
  tags.forEach(t=>{ if(!uniq.includes(t)) uniq.push(t); });
  return uniq.slice(0,4);
-}
-
-function buildStrengthTags(data){
- const v=data.vals;
- const list=[];
- if(v[0]>=65) list.push('细腻觉察');
- if(v[1]>=65) list.push('独立判断');
- else list.push('开放纳谏');
- if(v[2]>=65) list.push('落地行动');
- else list.push('审慎规划');
- if(v[3]>=65) list.push('温和坚定');
- else list.push('共情体贴');
- if(v[4]>=65) list.push('情绪韧性');
- else list.push('敏感自省');
- if(v[5]>=65) list.push('负责复盘');
- else list.push('愿意调整');
- return list.slice(0,4);
 }
 
 function renderResult(data,save=false){
@@ -479,8 +556,6 @@ function renderResult(data,save=false){
  document.getElementById('resultQuote').textContent=`“你${p.quote.replace(/^你/,'').replace(/[。！]$/,'')}。”`;
  document.getElementById('mainRing').style.setProperty('--score',data.total);
  document.getElementById('totalScore').textContent=data.total;
-
- // 模块02演示/表现指数与总分同步
  document.getElementById('demoTotal').textContent=data.total;
 
  document.getElementById('profileText').textContent=p.intro;
@@ -496,7 +571,7 @@ function renderResult(data,save=false){
  document.getElementById('patternText').textContent=p.pattern;
  document.getElementById('relationText').textContent=p.relation;
  document.getElementById('strengthText').textContent=p.strength;
- document.getElementById('strengthTags').innerHTML=data.strengthTags.map(t=>`<span class="tag">${t}</span>`).join('');
+ document.getElementById('strengthTags').innerHTML=(data.strengthTags||p.strengthTags).map(t=>`<span class="tag">${t}</span>`).join('');
  document.getElementById('growthPlan').innerHTML=makePlanHTML(p.plan);
  document.getElementById('idealText').textContent=p.ideal;
  document.getElementById('closingText').textContent=`你可以记得，${p.closing.replace(/^你/,'').replace(/[。！]$/,'')}。`;
@@ -505,12 +580,10 @@ function renderResult(data,save=false){
 }
 
 function showResult(){
- // 检查是否所有题都已答
  if(answers.some(a=>a===null)){
   alert('还有题目未作答，请返回完成所有题目。');
   return;
  }
- // 统计每个维度的实际题数和最高分，避免超过100
  const dimMax=[0,0,0,0,0,0];
  const sums=[0,0,0,0,0,0];
  activeQuestions.forEach((q,i)=>{
@@ -535,22 +608,29 @@ function showResult(){
   profileIndex:winner
  };
  data.tags=buildDynamicTags(data);
- data.strengthTags=buildStrengthTags(data);
+ data.strengthTags=profiles[winner].strengthTags;
 
  renderResult(data,true);
 }
 
-// 历史记录：localStorage + 内存回退
 function getHistory(){
  let stored=[];
  try{
   stored=JSON.parse(localStorage.getItem(STORAGE_KEY)||'[]');
  }catch(e){ stored=[]; }
- // 合并内存与存储（去重）
  const map=new Map();
  memoryHistory.forEach(x=>map.set(x.id,x));
- stored.forEach(x=>{ if(x&&x.id) map.set(x.id,x); });
- return Array.from(map.values()).sort((a,b)=>(b.id||0)-(a.id||0));
+ stored.forEach((x,idx)=>{
+  if(x){
+   if(!x.id) x.id='old_'+idx+'_'+(x.total||0);
+   map.set(x.id,x);
+  }
+ });
+ return Array.from(map.values()).sort((a,b)=>{
+  const ta=String(a.id).startsWith('old_')?0:parseInt(String(a.id).split('_')[0],10)||0;
+  const tb=String(b.id).startsWith('old_')?0:parseInt(String(b.id).split('_')[0],10)||0;
+  return tb-ta;
+ });
 }
 function saveHistory(data){
  memoryHistory.unshift(data);
@@ -563,19 +643,19 @@ function openHistory(){
  returnSection=document.getElementById('result').classList.contains('hidden')?'welcome':'result';
  const h=getHistory();
  const el=document.getElementById('historyList');
- el.innerHTML=h.length?h.map((x,i)=>`
+ el.innerHTML=h.length?h.map(x=>`
   <button class="history-item" onclick="openRecord('${x.id}')">
-   <span>
-    <b>${profiles[x.profileIndex]?.name||'测试报告'}</b>
-    <small>${x.date||'历史测试'} · 主体性指数 ${x.total}</small>
+   <span class="history-main">
+    <span class="history-score"><strong>${x.total}</strong> 分 · 主体性指数</span>
+    <span class="history-sub">${profiles[x.profileIndex]?.name||'测试报告'}　|　${x.date||'历史测试'}</span>
    </span>
-   <span>查看报告　›</span>
+   <span class="history-arrow">查看报告　›</span>
   </button>`).join(''):'<div class="history-empty">暂时还没有测试记录。完成一次测试后，报告会保存在这台设备的浏览器中。</div>';
  showOnly('history');
 }
 function openRecord(id){
  const h=getHistory();
- const rec=h.find(x=>x.id===id);
+ const rec=h.find(x=>String(x.id)===String(id));
  if(rec) renderResult(rec,false);
 }
 function closeHistory(){
