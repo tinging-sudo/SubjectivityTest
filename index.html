@@ -1,0 +1,594 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f7f4ee">
+<title>主体性觉醒测试｜SoulExplore 实验室</title>
+<style>
+:root{--paper:#f7f4ee;--white:#fffdf9;--ink:#342f2a;--muted:#81776c;--line:#ded6ca;--accent:#927b64;--accent2:#b9a48d;--pale:#eee7dc;--serif:"Songti SC","Noto Serif SC","STSong",serif}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font-family:"PingFang SC","Microsoft YaHei",sans-serif;line-height:1.75;font-size:14px}
+button,input,textarea{font:inherit}button{cursor:pointer}.shell{max-width:800px;margin:auto;padding:22px 22px 68px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;color:var(--muted);font-size:11px;letter-spacing:1.6px}.brand{font-family:Georgia,serif;font-size:12px;letter-spacing:2px}
+.history-btn{border:1px solid var(--line);background:transparent;color:var(--ink);padding:6px 12px;font-size:12px;letter-spacing:1px}.history-btn:hover{background:var(--pale)}
+.hero{padding:56px 0 32px;position:relative;overflow:hidden;text-align:center}.eyebrow,.kicker{font-size:10px;letter-spacing:2.6px;color:var(--accent)}h1{font:400 clamp(30px,6vw,44px)/1.28 var(--serif);letter-spacing:3px;margin:14px 0 10px;text-indent:3px}
+.subtitle{font:11px Georgia,serif;letter-spacing:2.4px;color:var(--accent)}.intro{max-width:520px;color:#71685f;font-size:13.5px;margin:20px auto 0}
+.lineart{position:absolute;right:8px;top:24px;width:150px;height:170px;opacity:.32;pointer-events:none}.lineart path{fill:none;stroke:#b5a28d;stroke-width:1;stroke-linecap:round}
+.meta{display:flex;gap:18px;flex-wrap:wrap;justify-content:center;color:var(--muted);font-size:12px;margin:10px 0 20px}.meta span:before{content:"—";color:var(--accent2);margin-right:6px}
+.rule{height:1px;background:var(--line);margin:22px 0}.section-title{font:400 20px var(--serif);margin:0 0 6px}.section-sub{font-size:12px;color:var(--muted);margin:0 0 18px}
+.intro-panel{padding:20px 22px;background:rgba(255,253,249,.65);border:1px solid var(--line);margin:18px 0 22px;text-align:center}.dimensions{display:grid;grid-template-columns:repeat(2,1fr);gap:4px 20px;margin-top:14px}.dim{padding:9px 0;border-bottom:1px solid #e8e1d7;text-align:center}.dim b{display:block;font:400 14.5px var(--serif)}.dim span{font-size:11.5px;color:var(--muted)}
+.field{display:flex;gap:8px;max-width:420px;margin:16px auto 8px}.field input{min-width:0;flex:1;padding:11px 13px;border:1px solid #d8cdbf;background:var(--white);outline:none;letter-spacing:1.6px;text-align:center;font-size:13.5px}.field input:focus{border-color:var(--accent)}
+.btn{border:1px solid var(--accent);background:var(--ink);color:#fff;padding:10px 22px;letter-spacing:1.6px;font-size:13px;transition:.2s}.btn:hover{background:#62564b}.btn.ghost{background:transparent;color:var(--ink)}.center{text-align:center}.notice{font-size:12px;color:var(--muted);min-height:20px}.hidden{display:none!important}
+.modal{position:fixed;inset:0;background:rgba(52,47,42,.42);display:grid;place-items:center;padding:20px;z-index:60;backdrop-filter:blur(2px)}
+.modal-box{background:var(--white);border:1px solid var(--line);padding:28px 24px 24px;max-width:410px;width:100%;text-align:center;box-shadow:0 22px 60px rgba(68,54,39,.22)}
+.modal-box .section-title{font-size:19px;margin:8px 0 5px}
+.modal-box .field{max-width:100%;margin:18px 0 6px}
+.modal-actions{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:12px}
+.progress-wrap{margin:22px 0 26px}.progress-label{display:flex;justify-content:space-between;font-size:12px;color:var(--muted);margin-bottom:8px}.progress{height:3px;background:#e4ddd2}.progress>i{display:block;height:3px;width:0;background:var(--accent);transition:width .25s}
+.question{background:var(--white);border:1px solid var(--line);padding:24px 22px;margin:16px 0;box-shadow:0 8px 30px rgba(68,54,39,.035)}.qnum{font:11px Georgia,serif;color:var(--accent);letter-spacing:1.8px}.qtext{font:400 18px/1.6 var(--serif);margin:11px 0 18px}.options{display:grid;gap:9px}.option{display:flex;align-items:flex-start;gap:11px;padding:11px 13px;border:1px solid #e5ded3;background:#fff;text-align:left;color:var(--ink);font-size:13.5px;line-height:1.6;transition:.15s}.option:hover{border-color:#ad9a85;transform:translateY(-1px)}.option.selected{border-color:var(--accent);background:#f1ece4}.letter{flex:0 0 22px;width:22px;height:22px;border:1px solid #cfc4b6;border-radius:50%;display:grid;place-items:center;font:11px Georgia,serif;color:var(--accent)}
+.nav{display:flex;justify-content:space-between;align-items:center;margin-top:20px}.reflection{padding:15px 0;border-bottom:1px solid var(--line)}.reflection label{display:block;font-size:13.5px;margin-bottom:8px}.reflection textarea{width:100%;min-height:74px;border:1px solid var(--line);background:var(--white);padding:10px;color:var(--ink);resize:vertical;font-size:13.5px}
+.result-hero{text-align:center;padding:36px 10px 30px;position:relative}.result-hero:after{content:"";display:block;width:66px;height:1px;background:var(--accent2);margin:22px auto 0}.result-hero .result-quote{font:15px var(--serif);color:#786d61;margin-top:7px}.ring{--score:0;width:148px;height:148px;border-radius:50%;margin:18px auto 12px;background:conic-gradient(var(--accent) calc(var(--score)*1%),#e8e0d5 0);display:grid;place-items:center;position:relative}.ring:before{content:"";position:absolute;inset:8px;border-radius:50%;background:var(--paper)}.ring-inner{position:relative;z-index:1;text-align:center}.ring-number{font:42px/1 Georgia,serif;color:var(--accent)}.ring-label{font-size:11px;color:var(--muted);letter-spacing:1px;margin-top:5px}
+.module{margin:32px 0 0}.module-head{display:flex;align-items:flex-end;gap:12px;margin-bottom:13px;border-bottom:1px solid var(--line);padding-bottom:10px}.module-no{font:11px Georgia,serif;color:var(--accent);letter-spacing:1.8px}.module-head h2{font:400 19px var(--serif);margin:0}.module-head p{margin:0 0 2px auto;color:var(--muted);font-size:11px}
+.panel{background:rgba(255,253,249,.76);border:1px solid var(--line);padding:20px 20px;margin:0 0 13px;box-shadow:0 8px 26px rgba(68,54,39,.025)}.panel p{font-size:13.5px;color:#625b53;margin:0}.panel p+p{margin-top:9px}.lead{font:15.5px/1.8 var(--serif)!important;color:#574c40!important}
+.demo-score{display:flex;align-items:baseline;gap:7px;margin:0 0 18px;padding-bottom:14px;border-bottom:1px solid #e8e1d7}.demo-score b{font:400 30px/1 Georgia,serif;color:var(--accent)}.demo-score em{font:12.5px Georgia,serif;color:var(--muted);font-style:normal}.demo-score span{font-size:11.5px;color:var(--muted);letter-spacing:1px;margin-left:auto}
+.bars{display:grid;grid-template-columns:1fr;gap:15px}.barrow{font-size:12px}.barhead{display:flex;justify-content:space-between;margin-bottom:5px}.barhead em{font:12px Georgia,serif;color:var(--accent);font-style:normal}.track{height:6px;background:#e9e2d8;border-radius:8px;overflow:hidden}.fill{height:6px;background:linear-gradient(90deg,#b9a48d,#8c755e);border-radius:8px}
+.taglist{display:flex;gap:7px;flex-wrap:wrap;margin-top:11px}.tag{font-size:11px;color:#766858;background:#eee8de;border-radius:30px;padding:3px 10px}
+.plan{display:grid;grid-template-columns:52px 1fr;gap:10px;padding:11px 0;border-bottom:1px solid #e8e1d7}.plan:last-child{border:0}.day{font:11.5px Georgia,serif;color:var(--accent);letter-spacing:1px}.plan b{font:400 14px var(--serif)}.plan p{font-size:12.5px;color:#71685f;margin:2px 0 0}
+.quote-panel{background:#eee8de;border:0;text-align:center;padding:24px 20px}.quote-panel p{font:16.5px/1.75 var(--serif);color:#665747}
+.history-list{display:grid;gap:9px;margin-top:13px}.history-item{display:flex;align-items:center;justify-content:space-between;gap:12px;text-align:left;padding:12px 14px;border:1px solid var(--line);background:var(--white);color:var(--ink)}.history-item small{display:block;color:var(--muted);font-size:11px}.history-item b{font:400 14.5px var(--serif)}.history-empty{color:var(--muted);font-size:13px;padding:18px;text-align:center;background:var(--white)}
+.foot{border-top:1px solid var(--line);padding-top:18px;margin-top:42px;color:var(--muted);font:10px Georgia,serif;letter-spacing:1.8px;display:flex;justify-content:space-between}
+.smallnote{font-size:11px;color:var(--muted);margin-top:20px}.actions{display:flex;gap:9px;justify-content:center;flex-wrap:wrap;margin:26px 0}
+@media(max-width:600px){.shell{padding:15px 15px 48px}.hero{padding:44px 0 24px}.lineart{width:105px;right:-13px;top:20px;opacity:.22}.intro{max-width:92%}.question{padding:19px 15px}.qtext{font-size:16.5px}.dimensions{grid-template-columns:1fr}.module-head h2{font-size:17.5px}.module-head p{display:none}.panel{padding:17px 15px}.ring{width:134px;height:134px}.scoreline .ring{width:96px;height:96px}.modal-box{padding:24px 18px 20px}}
+@media print{body{background:#fff}.shell{max-width:100%;padding:0}.top,.actions,.foot,.history-btn,.modal{display:none!important}.module,.panel,.result-hero{break-inside:avoid}.panel{box-shadow:none}}
+</style>
+</head>
+<body><div class="shell">
+<header class="top"><span class="brand">SoulExplore LAB</span><button class="history-btn" onclick="openHistory()">◷　历史记录</button></header>
+
+<section id="welcome">
+ <div class="hero">
+  <div class="eyebrow">一场关于自我的小型探索</div>
+  <h1>主体性<br>觉醒测试</h1>
+  <div class="subtitle">THE SUBJECTIVITY AWAKENING TEST</div>
+  <p class="intro">你有多大程度，活出了真正的自己？<br>关于选择、关系、边界与自我负责。用一些日常情境，看看你如何理解自己，又如何面对外界。</p>
+  <svg class="lineart" viewBox="0 0 160 180" aria-hidden="true"><path d="M83 164C42 140 32 104 55 77c15-18 43-18 53-1 9 16-1 34-17 34-13 0-19-13-12-22"/><path d="M78 160c-3-33 8-55 31-72 13-10 27-9 36-1"/><path d="M76 128c-22-8-37-24-38-43-1-16 8-27 20-29 13-2 22 9 18 20"/><path d="M88 92c-1-25 8-44 27-58 10-8 22-9 31-4"/><path d="M54 77c-12-4-21-14-22-26"/><path d="M109 88c12 3 23 0 31-9"/></svg>
+ </div>
+ <div class="meta"><span>约 5–7 分钟</span><span>30 道情境题</span><span>6 个观察维度</span><span>3 道自我反思</span></div>
+ <div class="intro-panel"><h2 class="section-title">开始之前</h2><p class="section-sub">请根据你大多数时候真实的反应作答，而不是选择“理想中的自己”。没有标准答案，也不需要刻意表现得独立或强大。</p>
+ <div class="dimensions">
+ <div class="dim"><b>自我觉察</b><span>辨认自己的感受与需要</span></div><div class="dim"><b>独立判断</b><span>形成自己的判断与立场</span></div><div class="dim"><b>自主行动</b><span>把想法转化为选择和行动</span></div><div class="dim"><b>关系边界</b><span>在关系中表达与守住边界</span></div><div class="dim"><b>内在稳定</b><span>在评价与不确定中保持自我感</span></div><div class="dim"><b>自我负责</b><span>为选择负责，也允许自己调整</span></div></div></div>
+ <div class="center"><button class="btn" onclick="openRedeem()">开始测试</button><div class="notice" id="startNotice"></div></div>
+</section>
+
+<section id="quiz" class="hidden"><div class="progress-wrap"><div class="progress-label"><span id="progressText">第 1 / 30 题</span><span id="progressPct">3%</span></div><div class="progress"><i id="progressBar"></i></div></div><div id="questionArea"></div><div class="nav"><button class="btn ghost" onclick="prevQ()" id="prevBtn">上一题</button><button class="btn" onclick="nextQ()" id="nextBtn">下一题</button></div></section>
+
+<section id="reflectionPage" class="hidden">
+ <div class="result-hero"><div class="kicker">A MOMENT WITH YOURSELF</div><h2 class="section-title">留给自己的三个问题</h2><p class="section-sub">这部分不计入分数，只属于你自己。</p></div>
+ <div class="reflection"><label>01 / 最近一次，你明明不愿意，却还是答应了别人什么？</label><textarea id="refl1" placeholder="写下当时的情境，也可以留白。"></textarea></div>
+ <div class="reflection"><label>02 / 如果暂时不考虑别人的期待，你最想为自己做出的一个改变是什么？</label><textarea id="refl2" placeholder="写下你真正想要的。"></textarea></div>
+ <div class="reflection"><label>03 / 你希望未来的自己，在哪件事上更坚定一点？</label><textarea id="refl3" placeholder="不需要宏大，从一件小事开始。"></textarea></div>
+ <div class="center" style="margin-top:24px"><button class="btn" onclick="showResult()">生成我的测试报告</button></div>
+</section>
+
+<section id="result" class="hidden">
+ <div class="result-hero"><div class="kicker">YOUR SELFHOOD PROFILE</div><h2 class="section-title" style="margin-top:8px">你的主体性画像</h2>
+  <div class="ring" id="mainRing"><div class="ring-inner"><div class="ring-number" id="totalScore">—</div><div class="ring-label">主体性指数</div></div></div>
+  <div class="result-name" id="resultName" style="font:400 24px var(--serif);margin:10px 0"></div><div class="result-quote" id="resultQuote"></div>
+ </div>
+ <section class="module"><div class="module-head"><span class="module-no">01</span><h2>认识此刻的自己</h2><p>此刻的你是什么样子</p></div>
+  <div class="panel"><p class="lead" id="profileText"></p><p id="profileText2"></p><div class="taglist" id="profileTags"></div></div>
+ </section>
+ <section class="module"><div class="module-head"><span class="module-no">02</span><h2>你的六维度画像</h2><p>看看力量分布在哪里</p></div>
+  <div class="panel">
+   <div class="demo-score"><b id="demoTotal">—</b><em>/ 100</em><span>主体性表现指数</span></div>
+   <div class="bars" id="bars"></div>
+   <p style="margin-top:16px;font-size:11.5px;color:var(--muted)">指数用于呈现本次作答中各维度的相对表现，不代表能力高低或固定人格。</p>
+  </div>
+ </section>
+ <section class="module"><div class="module-head"><span class="module-no">03</span><h2>你的隐性行为模式</h2><p>那些自动发生的反应</p></div><div class="panel"><p id="patternText"></p></div></section>
+ <section class="module"><div class="module-head"><span class="module-no">04</span><h2>关系中的你</h2><p>靠近别人，也不丢下自己</p></div><div class="panel"><p id="relationText"></p></div></section>
+ <section class="module"><div class="module-head"><span class="module-no">05</span><h2>你的潜在优势</h2><p>把已有的力量看清楚</p></div><div class="panel"><p id="strengthText"></p><div class="taglist" id="strengthTags"></div></div></section>
+ <section class="module"><div class="module-head"><span class="module-no">06</span><h2>主体性成长计划</h2><p>从理解走向行动</p></div><div class="panel" id="growthPlan"></div></section>
+ <section class="module"><div class="module-head"><span class="module-no">07</span><h2>理想中的自己</h2><p>不是成为别人，而是更靠近自己</p></div><div class="panel"><p class="lead" id="idealText"></p></div></section>
+ <section class="module"><div class="module-head"><span class="module-no">08</span><h2>写给自己的话</h2><p>A NOTE TO YOURSELF</p></div><div class="panel quote-panel"><p id="closingText"></p></div></section>
+ <div class="actions"><button class="btn" onclick="openHistory()">查看历史记录</button><button class="btn ghost" onclick="window.print()">保存 / 打印报告</button><button class="btn ghost" onclick="restartTest()">重新测试</button></div>
+ <p class="smallnote">本测试用于自我观察与个人成长，不属于临床心理诊断或经过标准化验证的心理测验。结果反映你本次作答呈现的倾向，不定义你是谁。</p>
+</section>
+
+<section id="history" class="hidden">
+ <div class="result-hero"><div class="kicker">YOUR JOURNEY</div><h2 class="section-title">测试历史记录</h2><p class="section-sub">在这里重新打开你保存过的测试报告。</p></div>
+ <div class="history-list" id="historyList"></div>
+ <div class="center" style="margin-top:22px"><button class="btn ghost" onclick="closeHistory()">返回</button></div>
+</section>
+<footer class="foot"><span>SOUL EXPLORE LAB</span><span>KNOW YOURSELF, GENTLY.</span></footer>
+</div>
+
+<!-- 兑换码弹窗 -->
+<div class="modal hidden" id="redeemModal">
+ <div class="modal-box">
+  <div class="kicker">ACCESS CODE</div>
+  <h2 class="section-title">输入兑换码</h2>
+  <p class="section-sub" style="margin-bottom:0">兑换码验证通过后即可开始答题。</p>
+  <div class="field"><input id="redeemCode" type="text" placeholder="请输入兑换码" autocomplete="off" onkeydown="if(event.key==='Enter')redeem()"></div>
+  <div class="notice" id="redeemNotice"></div>
+  <div class="modal-actions">
+   <button class="btn" onclick="redeem()">验证进入</button>
+   <button class="btn ghost" onclick="closeRedeem()">取消</button>
+  </div>
+ </div>
+</div>
+
+<script>
+const REDEEM_CODE='ST6767';
+const STORAGE_KEY='soul_subjectivity_history_v2';
+const dims=['自我觉察','独立判断','自主行动','关系边界','内在稳定','自我负责'];
+
+// 原始题目：选项顺序按主体性由高到低排列（3,2,1,0分），测试时会随机打乱显示顺序
+const rawQuestions=[
+['当别人问起你最近过得怎么样时，你通常会：',['先感受一下自己真实的状态，再决定怎么回答','大致知道好或不好，但不太容易说清原因','先看对方的语气和反应，再组织答案','习惯说“还不错”，不太会细想自己的感受'],0],
+['做一个重要决定前，你最常做的是：',['先梳理自己的需求，再收集必要信息','听取不同意见，最后自己权衡','反复询问身边人的看法，希望有人帮我确定','容易被更坚定或更有经验的人带着走'],1],
+['你发现自己对一件事并不满意时，通常会：',['尽快确认问题，并尝试做出调整','先观察一段时间，想清楚再行动','想改变，但常常迟迟没有开始','告诉自己忍一忍，可能没那么糟'],2],
+['朋友临时提出一个你不太想参加的邀约，你会：',['坦诚表达不想去，也愿意说明原因','看关系和具体情况，协商一个双方舒服的方式','担心拒绝让对方失望，通常还是会答应','即使不愿意，也很难说出口'],3],
+['当你独处、没有任何安排时，你通常：',['能感受到自己想做什么，也享受自己的节奏','有时自在，有时会需要一点外界提示','容易觉得空落落，需要找人或事情填满','常常不知道自己真正想要什么'],0],
+['别人对你的选择提出质疑时，你更可能：',['先听理由，再判断哪些意见值得参考','会认真考虑，但仍保留自己的判断','容易开始怀疑自己是不是选错了','常常因为对方不认同而改变决定'],1],
+['你想培养一个新习惯时，通常：',['会设定一个可执行的小步骤并开始尝试','会先做计划，准备充分后再行动','热情来得快，但持续起来比较困难','常常停留在“我应该开始了”的想法里'],2],
+['当你听到一个有说服力、但与你原本想法不同的观点时，你会：',['认真评估证据，必要时愿意修正自己的看法','先保留原判断，同时继续了解','容易因为对方表达坚定而动摇','为了避免争论，倾向于附和对方'],1],
+['在一段关系里，你发现自己需要独处时：',['会自然表达自己的需要，并安排好相处节奏','会解释原因，也会顾及对方的感受','担心对方多想，常常压下这个需要','即使很疲惫，也会优先满足对方'],3],
+['收到批评时，你通常会：',['区分具体建议与对自我价值的评价','会有情绪，但冷静后能判断是否有道理','容易反复回想，担心自己真的很差','很难不把批评理解成“我不够好”'],4],
+['当你有一个和周围人不太一样的喜好时：',['可以坦然承认，不需要别人都理解','通常会表达，但也会看场合','会先确认别人是否觉得奇怪','为了合群，可能慢慢隐藏或改变喜好'],1],
+['面对一件没有人催促、也没有明确期限的事，你通常：',['会根据自己的优先级安排推进','需要一点时间规划，之后能逐步完成','容易拖到外部压力出现才开始','常常不了了之，之后又责怪自己'],2],
+['别人向你倾诉烦恼并希望你帮忙时，你会：',['先判断自己是否有余力，再决定怎么支持','愿意帮忙，但会尽量说明自己的界限','即使很忙，也很难拒绝对方','容易把对方的情绪和问题都扛到自己身上'],3],
+['当计划被突发情况打乱时，你通常：',['先稳定情绪，再重新判断下一步','会焦虑一阵，但能慢慢调整','容易陷入烦躁，难以继续安排','会觉得事情失控，整个人都被影响'],4],
+['回顾自己过去一段时间的选择，你更常：',['看见自己做决定的原因，也愿意承担结果','能总结经验，但偶尔会纠结当时的选择','常常想如果当初听别人的就好了','容易把结果归因于运气或他人的决定'],5],
+['当你和重要的人意见不同时，你通常：',['能表达立场，也愿意听对方的理由','会寻找折中方式，同时保留核心需求','为了关系和谐，常常先让步','不太敢表达真实想法，怕冲突升级'],3],
+['你突然意识到自己正在做一件并不喜欢的事时：',['会思考它是否仍符合自己的目标，并做出选择','先弄清楚原因，再决定要不要改变','即使不喜欢，也觉得改变成本太高','常常继续做下去，不知道还能怎么选'],0],
+['当你需要在多个选项中做选择时：',['能结合自己的标准作决定，并接受不确定性','会比较很久，但最终通常能选定','总担心选错，希望有人替我确认','容易把决定交给更有主见的人'],1],
+['面对一个让你感到畏难的目标，你通常：',['拆成小步骤，边做边修正','先准备资源，找到合适时机再开始','会想很多可能的困难，行动较慢','容易认定自己做不到而放弃'],2],
+['当身边人对你的生活方式有评价时：',['能听见评价，但不轻易用它定义自己','会在意，但会结合实际情况判断','容易因为评价而调整自己的表现','常常把别人的认可当作安心的依据'],4],
+['当你答应了别人一件事，后来发现自己确实做不到：',['尽早说明情况，并提出可行的补救方式','会感到抱歉，尽量协商调整','很怕让对方失望，可能硬撑着完成','容易逃避沟通，拖到最后才面对'],5],
+['当你很难说清楚自己为什么不开心时：',['会给自己时间，尝试辨认情绪和触发点','会找可信任的人聊聊，帮助自己理清','倾向于先忽略，等情绪自己过去','常常觉得自己不该有这些情绪'],0],
+['看到同龄人取得明显进展时，你更可能：',['能欣赏对方，也能回到自己的节奏','会比较一下，但仍关注自己的目标','容易觉得自己落后，需要赶紧追上','会因此否定自己的价值或选择'],4],
+['当你发现一个长期目标不再适合自己时：',['愿意重新评估，并为调整承担责任','会认真权衡，不会轻易放弃也不盲目坚持','担心改变代表失败，所以迟迟不决定','更倾向继续走下去，因为已经投入太多'],5],
+['在团队合作中，你更常见的状态是：',['清楚自己的职责，也会主动沟通需求','愿意配合，也能在必要时提出不同意见','常常先观察大家希望我做什么','容易承担额外工作，避免别人不满意'],3],
+['当你做了一件事却没有得到任何反馈时：',['仍能根据自己的标准判断这件事的价值','会有些失落，但不至于否定自己的付出','会反复猜测别人是不是不认可','很难确认自己做得好不好，需要外界评价'],4],
+['当你想改变目前的生活状态时：',['会先找出一个自己能掌控的小切口','知道方向，但需要时间和条件逐步推进','常常觉得问题很多，不知从哪里开始','容易等待环境或别人先发生变化'],2],
+['当别人误解了你的意思时，你通常：',['愿意澄清，但也接受不是每个人都能理解','会解释自己的想法，尽量减少误会','容易反复解释，直到对方认可','常常为了结束不愉快而说“算了”'],3],
+['当一个决定带来了不理想的结果时，你会：',['复盘自己能负责的部分，并思考下一步','会遗憾，但能把结果当作经验','容易陷入自责，反复责怪自己','倾向于认为都是外部因素造成的'],5],
+['如果暂时没有任何人的期待需要回应，你最可能：',['主动安排自己真正重视的事情','先休息和整理，再慢慢找到方向','会有些茫然，不知道该把时间放在哪里','容易失去动力，等待新的目标或安排'],0]
+];
+
+const profiles=[
+{
+ name:'自我主导型',
+ quote:'你不需要时时证明自己，只需要持续听见自己。',
+ target:[88,82,82,76,78,82],
+ intro:'你通常能够辨认自己的需求，也愿意根据自己的判断采取行动。外界意见可以成为参考，但较少直接替你做决定。你重视选择权，也愿意为选择承担后果。',
+ detail:'在本次作答中，你在多数情境下都倾向于先确认自己的真实感受与判断，再决定如何回应外界。无论是日常选择、面对质疑，还是处理关系中的不同意见，你较少被他人的态度直接带走，更习惯为自己的决定保留主导权。',
+ pattern:'你习惯先确认自己怎么看，再决定如何回应环境。遇到分歧时，你较能保留立场，同时容纳不同意见；做决定时更看重内在标准，而不是即时迎合。',
+ blind:'有时可能过于依赖自己的判断，低估了求助、协作或暂时停下来的价值。独立不等于所有事情都必须自己完成。',
+ relation:'你倾向于在亲密关系中保留个人空间，也希望双方都能表达真实需求。关系对你重要，但不必以牺牲自我为代价；你更欣赏彼此独立又相互支持的相处方式。',
+ strength:'自我觉察、主动选择，以及在变化中调整方向的能力。你能够较早识别自己的需要，并把想法转化为具体行动。',
+ ideal:'你理想中的自己，是既能坚定听见内心、为自己做主，也能在需要时柔软地打开自己、接受协作与帮助的人。真正的强大不是独自承担一切，而是清楚何时坚持、何时依靠。',
+ closing:'真正的自主，不是永远不受影响，而是知道自己为何选择。',
+ plan:[
+  ['DAY 01','主动求助','选一件平时会独自硬扛的小事，向可信任的人开口请求一次具体帮助。'],
+  ['DAY 02','听见异见','在讨论中先不急着反驳，完整听完一个与你不同的观点，再表达你的判断。'],
+  ['DAY 03','允许犹豫','写下一件你尚未想清楚的事，允许自己暂时不做决定，观察焦虑如何变化。'],
+  ['DAY 04','协作授权','把一项任务交给别人完成，并接受对方用不同于你的方式推进。'],
+  ['DAY 05','复盘柔软','回顾这五天：哪一次放下控制让你更轻松？下一步想怎样保留自主又更开放。']
+ ]
+},
+{
+ name:'温和协商型',
+ quote:'你愿意理解别人，也正在学习不遗漏自己。',
+ target:[72,72,68,84,70,72],
+ intro:'你重视关系中的理解与平衡，擅长倾听，也愿意协调不同需求。你的主体性并不尖锐，而是在协商、沟通与调整中慢慢呈现。',
+ detail:'在本次作答中，你展现出明显的平衡取向：既不愿轻易放弃自己的立场，也会认真照顾关系中的感受。你更习惯通过沟通、解释与折中来推进事情，而不是用强硬对抗来解决问题。',
+ pattern:'你会先考虑彼此的处境，再寻找可行的相处方式。你通常不是没有立场，而是希望表达立场的同时不伤害关系；遇到分歧时，容易先寻找双方都能接受的中间地带。',
+ blind:'有时为了让每个人都舒服，你可能把自己的真实需求放得太后。协商不意味着每一次都由你退让。',
+ relation:'你愿意经营关系，也有较好的共情能力。需要留意的是，不要把“体谅”变成长期压抑自己的理由；真正健康的协商，是双方都能说出真实需求。',
+ strength:'倾听、协调、理解复杂处境，以及在关系中寻找平衡的能力。你能让不同立场的人感到被理解。',
+ ideal:'你理想中的自己，是温柔而有边界、愿意协商但不轻易丢掉底线的人。你不需要通过尖锐来证明独立，只需要在每一次协调里，把自己的真实意愿也放进选项。',
+ closing:'温柔可以留给别人，也应该留一份给自己。',
+ plan:[
+  ['DAY 01','先说我想要','在商量吃什么或做什么时，先说出自己的偏好，再听对方的想法。'],
+  ['DAY 02','拒绝不解释','对一件不想做的小事直接说“这次不参加了”，练习不附加长篇理由。'],
+  ['DAY 03','识别过度体谅','记录一次你明明不舒服却假装没事的时刻，写下当时真实的需要。'],
+  ['DAY 04','分歧中站稳','遇到不同意见时，先复述对方观点，再明确说出你的核心底线。'],
+  ['DAY 05','复盘边界','回顾这五天：哪一次协商没有委屈自己？下一次可以怎样更早表达。']
+ ]
+},
+{
+ name:'外界校准型',
+ quote:'听见别人的声音，也别忘了校准自己的方向。',
+ target:[58,42,55,58,42,50],
+ intro:'你容易从他人的反馈、经验或评价中寻找判断依据。外部意见能给你安全感，也可能在不知不觉中影响你的选择。',
+ detail:'在本次作答中，你较多依赖外部信息、他人反馈或权威意见来帮助自己确认方向。听取建议让你显得开放谨慎，但在重要选择上，你也可能因此把自己的判断权暂时交了出去。',
+ pattern:'遇到重要决定时，你可能倾向于多方确认，希望尽量减少犯错的可能。别人的肯定会让你安心，质疑则可能让你重新怀疑自己；你常在“听取意见”和“丢失主见”之间摇摆。',
+ blind:'参考意见本身不是问题，关键在于最后是否仍由你来决定。若把“大家都觉得”当成唯一标准，自己的偏好可能越来越模糊。',
+ relation:'你较在意重要他人的看法，容易把关系中的认可当作方向提示。可以练习在听取意见后，留一点时间问问自己是否真的认同，而不是立刻用别人的答案覆盖自己的感受。',
+ strength:'愿意学习、开放接收反馈，也能发现自己尚未掌握的信息。你的谨慎能帮助你避开盲目冲动。',
+ ideal:'你理想中的自己，是能开放听意见，但最后由自己拍板的人。别人的经验可以成为参考，而不必成为标准答案；你可以在不完美的信息里，依然相信自己的权衡能力。',
+ closing:'别人的建议可以照亮路面，但方向盘仍然在你手里。',
+ plan:[
+  ['DAY 01','先写初判','遇到需要决定的事，先独立写下自己的第一判断，再去问别人。'],
+  ['DAY 02','延迟征询','把“马上问人”延后两小时，先收集事实和自己的感受再讨论。'],
+  ['DAY 03','区分建议与命令','听到建议时，分别写下“对方认为”和“我真正认同”的部分。'],
+  ['DAY 04','承担小选择','独立做一个小决定（如安排周末半天），不向他人反复确认。'],
+  ['DAY 05','复盘独立决定','回顾这五天：哪次坚持了自己的判断？结果如何，感受如何。']
+ ]
+},
+{
+ name:'关系优先型',
+ quote:'关系值得珍惜，你的感受也同样值得被照顾。',
+ target:[60,52,54,38,50,58],
+ intro:'你很重视关系的稳定与他人的感受，常常愿意配合、照顾和承担。你并非没有想法，只是在关系压力下，自己的需要容易退到后面。',
+ detail:'在本次作答中，关系和谐与重要他人的感受常常排在你的个人需求之前。你细腻、愿意配合，也愿意为了不让对方失望而多承担一些，但这也可能让你的真实意愿在关系里变得模糊。',
+ pattern:'你可能会先判断对方会不会失望，再决定要不要表达自己。为了避免冲突，你有时会选择先答应、先忍耐，把不满压到很后面，直到疲惫累积。',
+ blind:'长期忽略自己的界限，可能让体谅变成委屈，也让别人难以知道你的真实需求。关系的稳定不能只靠一个人不断退让。',
+ relation:'你投入、细腻，也容易成为关系中的照顾者。需要练习让对方也承担沟通和理解的责任，而不是默认由你来维持所有和谐。',
+ strength:'共情、责任感、敏锐察觉他人情绪，以及维系关系的意愿。你常常是关系里让人安心的存在。',
+ ideal:'你理想中的自己，是在乎关系但不委屈自己的人。你可以继续温柔体贴，同时让亲近的人知道：你的感受、底线和意愿同样值得被认真对待。',
+ closing:'你不必先满足所有人，才有资格照顾自己。',
+ plan:[
+  ['DAY 01','答应前停顿','别人提出请求时，先说“我想一下再回复你”，给自己留出判断空间。'],
+  ['DAY 02','表达一个小不同','在一件低风险小事上说出“我更喜欢另一个选择”，观察关系反应。'],
+  ['DAY 03','说出真实需要','向亲近的人表达一次“我现在需要休息/独处”，不先道歉。'],
+  ['DAY 04','练习温和拒绝','拒绝一件超出余力的请求，用简短、清晰、不带愧疚的句子表达。'],
+  ['DAY 05','检查关系平衡','回顾这五天：哪些付出是自愿的？哪些只是怕对方失望。']
+ ]
+},
+{
+ name:'自我淡化型',
+ quote:'你也可以成为自己生活里重要的那个人。',
+ target:[38,40,38,35,40,42],
+ intro:'在很多情境中，你可能习惯把自己的感受、偏好和需求放在次要位置。久而久之，你也许不太确定自己真正想要什么。',
+ detail:'在本次作答中，你的个人偏好与需要经常退居幕后。你可能习惯先适应环境、回应期待，再处理自己的感受，久而久之，连自己也会觉得“怎样都可以”，但内心未必真的没有想法。',
+ pattern:'你容易先适应环境、回应期待，再处理自己的感受。面对选择时，可能会觉得“怎样都可以”，但内心未必真的没有偏好；你常常把自己的需要放在最后才考虑。',
+ blind:'把自己放在最后不一定能换来理解，也可能让疲惫和不满逐渐累积。你的需要不必等到足够严重才值得被看见。',
+ relation:'你可能习惯做那个好说话、好配合的人。试着让亲近的人知道你的真实想法，而不是只展示容易相处的一面；关系里也需要有你的轮廓。',
+ strength:'适应力、体察他人，以及愿意维持和谐的善意。你能敏锐感知环境需要，并让周围的人感到舒服。',
+ ideal:'你理想中的自己，是能够自然说出“我想要”“我不喜欢”“我不想”的人。你不必突然变得强势，只需要一点点把自己的位置放回生活中央。',
+ closing:'你不是生活的旁观者，你也有权参与自己的选择。',
+ plan:[
+  ['DAY 01','记录偏好','今天记录三件小事：喜欢的颜色/食物/节奏，重新练习辨认自己的偏好。'],
+  ['DAY 02','说出不喜欢','在一件小事上明确表达“我不太喜欢这个安排”，不需要解释太多。'],
+  ['DAY 03','拒绝一件小事','对一件不想做的事说“这次不了”，体会拒绝后关系依然存在。'],
+  ['DAY 04','为自己做主一次','安排一段完全按自己意愿度过的时间，不迎合任何人的期待。'],
+  ['DAY 05','看见自己的声音','回顾这五天：哪一次你把自己的感受放回了选择里？']
+ ]
+},
+{
+ name:'思考先行型',
+ quote:'想清楚很重要，允许自己边走边找到答案也很重要。',
+ target:[78,76,42,64,62,58],
+ intro:'你习惯先观察、分析和推演，再决定是否行动。你并不缺少思考能力，真正的课题可能是如何让思考逐步落到现实行动中。',
+ detail:'在本次作答中，你展现出较强的分析、观察与规划倾向，但在把想法转化为行动时，容易因为想准备得更充分而放慢脚步。你并不缺判断力，课题在于如何让思考落地。',
+ pattern:'你会认真权衡风险，也希望准备充分后再开始。这让你少一些冲动，却可能让某些决定停留在脑海里；有时“再想想”会成为推迟行动的理由。',
+ blind:'等待完全确定，可能意味着一直不开始。很多答案需要在行动中获得，而不是在行动前全部想明白。',
+ relation:'你可能倾向于先理解问题、分析原因，再处理情绪与表达。关系中的另一方有时需要的不是解决方案，而是你当下的感受和回应，可以试着先表达感受再给建议。',
+ strength:'反思能力、审慎判断、发现问题和规划路径的能力。你能看到别人容易忽略的风险与细节。',
+ ideal:'你理想中的自己，是既能深思熟虑，也能果断迈出第一步的人。你不必等到万事俱备才开始，很多答案会在行动中逐渐清晰。',
+ closing:'不必等到万事俱备，迈出的一小步也会带来答案。',
+ plan:[
+  ['DAY 01','设思考截止点','给一个纠结中的小决定设定 15 分钟思考上限，到点就做一个可行选择。'],
+  ['DAY 02','十分钟起步','把一件拖延的事拆出 10 分钟内能完成的第一步，并立刻去做。'],
+  ['DAY 03','用行动试错','选一个低成本尝试，不追求一次做对，只为收集真实反馈。'],
+  ['DAY 04','表达当下感受','在与亲近的人交流时，先说出“我现在感觉……”，再谈分析或建议。'],
+  ['DAY 05','复盘行动收获','回顾这五天：哪些担心其实没有发生？行动带来了什么新信息。']
+ ]
+},
+{
+ name:'方向重建型',
+ quote:'你正在重新确认：什么样的生活才真正适合自己。',
+ target:[62,58,48,55,48,42],
+ intro:'你可能正处在重新认识自己、调整生活重心或寻找方向的阶段。过去习惯的标准未必仍然适用，而新的判断体系还在形成。',
+ detail:'在本次作答中，你呈现出正在重新校准方向的状态：旧有的标准或习惯不再完全适用，而新的判断体系还在形成。你并非没有能力，而是处在重新确认“什么才适合我”的阶段。',
+ pattern:'你会意识到某些选择已经不再适合自己，却未必马上知道下一步要去哪里。犹豫不一定是退步，也可能是重新整理的过程；你常在旧方向与未知可能之间反复权衡。',
+ blind:'当旧方向松动、新方向未明时，容易把暂时的迷茫理解成自己不够好。请区分“还没想清楚”和“没有能力”。',
+ relation:'你可能正在重新调整自己与他人的距离，也在思考哪些期待值得继续回应。给变化留出空间，同时保持必要的沟通，让别人理解你正在经历调整。',
+ strength:'觉察变化、愿意重新审视旧选择，以及寻找更适合自己的生活方式。你对自我状态的松动有较高的敏感度。',
+ ideal:'你理想中的自己，不是立刻找到终身答案，而是敢于在不确定中做小步尝试的人。方向不是突然出现的，它会在一次次真实选择里慢慢清晰。',
+ closing:'方向不是突然出现的，它会在一次次真实选择里慢慢清晰。',
+ plan:[
+  ['DAY 01','放下旧标准','写下一条你已经不再认同的“应该”，允许自己暂时不按它生活。'],
+  ['DAY 02','找出当下重心','列出目前最消耗你的三件事，圈出一件最想调整的。'],
+  ['DAY 03','小周期尝试','用三天做一个小实验（作息/兴趣/社交方式），观察自己的真实感受。'],
+  ['DAY 04','区分迷茫与无能','写下“我还没想清楚”和“我做不到”的区别，把迷茫还原成待探索问题。'],
+  ['DAY 05','确认下一步','根据本周尝试，选定一个值得继续的小方向，只定下一步不急着定终身。']
+ ]
+}
+];
+
+let activeQuestions=[];
+let answers=Array(30).fill(null);
+let current=0;
+let memoryHistory=[];
+let returnSection='welcome';
+
+function showOnly(id){
+ ['welcome','quiz','reflectionPage','result','history'].forEach(x=>document.getElementById(x).classList.toggle('hidden',x!==id));
+ document.getElementById('redeemModal').classList.add('hidden');
+ window.scrollTo(0,0);
+}
+
+function openRedeem(){
+ document.getElementById('redeemNotice').textContent='';
+ document.getElementById('redeemModal').classList.remove('hidden');
+ setTimeout(()=>document.getElementById('redeemCode').focus(),60);
+}
+function closeRedeem(){
+ document.getElementById('redeemModal').classList.add('hidden');
+ document.getElementById('redeemCode').value='';
+ document.getElementById('redeemNotice').textContent='';
+}
+function redeem(){
+ const val=document.getElementById('redeemCode').value.trim().toUpperCase();
+ const n=document.getElementById('redeemNotice');
+ if(val!==REDEEM_CODE){
+  n.textContent='兑换码不正确，请检查后重新输入。';
+  return;
+ }
+ n.textContent='验证成功，正在为你开启测试…';
+ setTimeout(()=>{
+  closeRedeem();
+  startQuiz();
+ },320);
+}
+
+function prepareShuffledQuestions(){
+ return rawQuestions.map(q=>{
+  const opts=q[1].map((text,idx)=>({text,score:3-idx}));
+  for(let i=opts.length-1;i>0;i--){
+   const j=Math.floor(Math.random()*(i+1));
+   [opts[i],opts[j]]=[opts[j],opts[i]];
+  }
+  return {text:q[0],options:opts,dim:q[2]};
+ });
+}
+
+function startQuiz(){
+ activeQuestions=prepareShuffledQuestions();
+ answers=Array(30).fill(null);
+ current=0;
+ showOnly('quiz');
+ renderQ();
+}
+
+function renderQ(){
+ const q=activeQuestions[current];
+ document.getElementById('progressText').textContent=`第 ${current+1} / 30 题`;
+ document.getElementById('progressPct').textContent=`${Math.round((current+1)/30*100)}%`;
+ document.getElementById('progressBar').style.width=`${(current+1)/30*100}%`;
+ document.getElementById('questionArea').innerHTML=`
+  <div class="question">
+   <div class="qnum">QUESTION ${String(current+1).padStart(2,'0')}　/　${dims[q.dim]}</div>
+   <div class="qtext">${q.text}</div>
+   <div class="options">
+    ${q.options.map((op,i)=>`<button class="option ${answers[current]===i?'selected':''}" onclick="choose(${i})"><span class="letter">${'ABCD'[i]}</span><span>${op.text}</span></button>`).join('')}
+   </div>
+  </div>`;
+ document.getElementById('prevBtn').disabled=current===0;
+ document.getElementById('nextBtn').textContent=current===29?'完成答题':'下一题';
+}
+function choose(i){
+ answers[current]=i;
+ renderQ();
+}
+function nextQ(){
+ if(answers[current]===null){
+  alert('请选择一个最符合你日常状态的选项。');
+  return;
+ }
+ if(current<29){
+  current++;
+  renderQ();
+  window.scrollTo(0,0);
+ }else{
+  showOnly('reflectionPage');
+ }
+}
+function prevQ(){
+ if(current>0){
+  current--;
+  renderQ();
+  window.scrollTo(0,0);
+ }
+}
+
+function makePlanHTML(planArr){
+ return planArr.map(t=>`<div class="plan"><div class="day">${t[0]}</div><div><b>${t[1]}</b><p>${t[2]}</p></div></div>`).join('');
+}
+
+function getChosenScore(qIndex){
+ const q=activeQuestions[qIndex];
+ const ans=answers[qIndex];
+ if(!q || ans===null || ans===undefined) return 0;
+ return q.options[ans].score;
+}
+
+function buildDynamicTags(data){
+ const vals=data.vals;
+ const tags=[];
+ // 1. 基于最高维度
+ const sorted=vals.map((v,i)=>({v,i})).sort((a,b)=>b.v-a.v);
+ const top=sorted[0], second=sorted[1], low=sorted[5];
+
+ const dimHighMap={
+  0:'感受敏锐',1:'独立权衡',2:'行动果决',3:'边界清晰',4:'内核稳定',5:'主动担责'
+ };
+ const dimMidLowMap={
+  0:'待辨认感受',1:'容易受外界影响',2:'行动偏谨慎',3:'关系里易退让',4:'在意他人评价',5:'复盘待加强'
+ };
+ if(top.v>=70) tags.push(dimHighMap[top.i]);
+ else if(top.v>=55) tags.push(dims[top.i]+'意识');
+ else tags.push('自我探索中');
+
+ if(second.v>=65 && second.i!==top.i) tags.push(dimHighMap[second.i]);
+ else if(low.v<=45) tags.push(dimMidLowMap[low.i]);
+
+ // 2. 基于关键答题选择
+ const refusal=getChosenScore(3); // 不想参加邀约
+ if(refusal===3) tags.push('敢于拒绝');
+ else if(refusal===2) tags.push('协商表达');
+ else if(refusal<=1) tags.push('不易拒绝');
+
+ const critique=getChosenScore(9); // 收到批评
+ if(critique>=2) tags.push('评价脱钩');
+ else tags.push('易受批评牵动');
+
+ const goal=getChosenScore(18); // 畏难目标
+ if(goal>=2) tags.push('拆解行动');
+ else tags.push('畏难迟疑');
+
+ const adjust=getChosenScore(23); // 长期目标不再适合
+ if(adjust>=2) tags.push('敢于调整');
+ else tags.push('易困于沉没成本');
+
+ const responsibility=getChosenScore(28); // 不理想结果归因
+ if(responsibility>=2) tags.push('主动负责');
+ else tags.push('易自责/外归因');
+
+ // 去重并取4个
+ const uniq=[];
+ tags.forEach(t=>{ if(!uniq.includes(t)) uniq.push(t); });
+ return uniq.slice(0,4);
+}
+
+function buildStrengthTags(data){
+ const v=data.vals;
+ const list=[];
+ if(v[0]>=65) list.push('细腻觉察');
+ if(v[1]>=65) list.push('独立判断');
+ else list.push('开放纳谏');
+ if(v[2]>=65) list.push('落地行动');
+ else list.push('审慎规划');
+ if(v[3]>=65) list.push('温和坚定');
+ else list.push('共情体贴');
+ if(v[4]>=65) list.push('情绪韧性');
+ else list.push('敏感自省');
+ if(v[5]>=65) list.push('负责复盘');
+ else list.push('愿意调整');
+ return list.slice(0,4);
+}
+
+function renderResult(data,save=false){
+ const p=profiles[data.profileIndex];
+ showOnly('result');
+
+ document.getElementById('resultName').textContent=p.name;
+ document.getElementById('resultQuote').textContent=`“你${p.quote.replace(/^你/,'').replace(/[。！]$/,'')}。”`;
+ document.getElementById('mainRing').style.setProperty('--score',data.total);
+ document.getElementById('totalScore').textContent=data.total;
+
+ // 模块02演示/表现指数与总分同步
+ document.getElementById('demoTotal').textContent=data.total;
+
+ document.getElementById('profileText').textContent=p.intro;
+ document.getElementById('profileText2').textContent=p.detail;
+ document.getElementById('profileTags').innerHTML=data.tags.map(t=>`<span class="tag">${t}</span>`).join('');
+
+ document.getElementById('bars').innerHTML=data.vals.map((v,i)=>`
+  <div class="barrow">
+   <div class="barhead"><span>${dims[i]}</span><em>${v} / 100</em></div>
+   <div class="track"><div class="fill" style="width:${v}%"></div></div>
+  </div>`).join('');
+
+ document.getElementById('patternText').textContent=p.pattern;
+ document.getElementById('relationText').textContent=p.relation;
+ document.getElementById('strengthText').textContent=p.strength;
+ document.getElementById('strengthTags').innerHTML=data.strengthTags.map(t=>`<span class="tag">${t}</span>`).join('');
+ document.getElementById('growthPlan').innerHTML=makePlanHTML(p.plan);
+ document.getElementById('idealText').textContent=p.ideal;
+ document.getElementById('closingText').textContent=`你可以记得，${p.closing.replace(/^你/,'').replace(/[。！]$/,'')}。`;
+
+ if(save) saveHistory(data);
+}
+
+function showResult(){
+ // 检查是否所有题都已答
+ if(answers.some(a=>a===null)){
+  alert('还有题目未作答，请返回完成所有题目。');
+  return;
+ }
+ // 统计每个维度的实际题数和最高分，避免超过100
+ const dimMax=[0,0,0,0,0,0];
+ const sums=[0,0,0,0,0,0];
+ activeQuestions.forEach((q,i)=>{
+  dimMax[q.dim]+=3;
+  sums[q.dim]+=q.options[answers[i]].score;
+ });
+ const vals=sums.map((s,i)=>Math.round((s/dimMax[i])*100));
+ const total=Math.round(vals.reduce((a,b)=>a+b,0)/6);
+
+ let winner=0,best=Infinity;
+ profiles.forEach((p,i)=>{
+  let d=0;
+  p.target.forEach((t,j)=>d+=Math.pow((vals[j]-t)/100,2));
+  if(d<best){best=d;winner=i;}
+ });
+
+ const data={
+  id:Date.now()+'_'+Math.random().toString(36).slice(2,7),
+  date:new Date().toLocaleString('zh-CN',{hour12:false}),
+  total,
+  vals,
+  profileIndex:winner
+ };
+ data.tags=buildDynamicTags(data);
+ data.strengthTags=buildStrengthTags(data);
+
+ renderResult(data,true);
+}
+
+// 历史记录：localStorage + 内存回退
+function getHistory(){
+ let stored=[];
+ try{
+  stored=JSON.parse(localStorage.getItem(STORAGE_KEY)||'[]');
+ }catch(e){ stored=[]; }
+ // 合并内存与存储（去重）
+ const map=new Map();
+ memoryHistory.forEach(x=>map.set(x.id,x));
+ stored.forEach(x=>{ if(x&&x.id) map.set(x.id,x); });
+ return Array.from(map.values()).sort((a,b)=>(b.id||0)-(a.id||0));
+}
+function saveHistory(data){
+ memoryHistory.unshift(data);
+ try{
+  const h=getHistory();
+  localStorage.setItem(STORAGE_KEY,JSON.stringify(h.slice(0,50)));
+ }catch(e){}
+}
+function openHistory(){
+ returnSection=document.getElementById('result').classList.contains('hidden')?'welcome':'result';
+ const h=getHistory();
+ const el=document.getElementById('historyList');
+ el.innerHTML=h.length?h.map((x,i)=>`
+  <button class="history-item" onclick="openRecord('${x.id}')">
+   <span>
+    <b>${profiles[x.profileIndex]?.name||'测试报告'}</b>
+    <small>${x.date||'历史测试'} · 主体性指数 ${x.total}</small>
+   </span>
+   <span>查看报告　›</span>
+  </button>`).join(''):'<div class="history-empty">暂时还没有测试记录。完成一次测试后，报告会保存在这台设备的浏览器中。</div>';
+ showOnly('history');
+}
+function openRecord(id){
+ const h=getHistory();
+ const rec=h.find(x=>x.id===id);
+ if(rec) renderResult(rec,false);
+}
+function closeHistory(){
+ showOnly(returnSection);
+}
+
+function restartTest(){
+ answers=Array(30).fill(null);
+ current=0;
+ activeQuestions=[];
+ document.getElementById('refl1').value='';
+ document.getElementById('refl2').value='';
+ document.getElementById('refl3').value='';
+ showOnly('welcome');
+}
+</script></body></html>
